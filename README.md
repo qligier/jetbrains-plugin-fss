@@ -36,6 +36,13 @@ For the `sushi-config.yaml` file:
 - Auto-completion for some properties (through a JSON Schema);
 - Validation of some property values (through a JSON Schema).
 
+FHIR® utilities:
+
+- A FHIR® resource visualizer for `OperationOutcome` resources (e.g. the result of a validation), from the open file or
+  from the clipboard, in _Tools | FSH Toolkit_ (or through _Find Action_, Ctrl+Shift+A). It lists the issues by severity, with a search field and severity
+  filters, and shows the details of the selected issue: the message (long validator messages are split into readable
+  lists), the expression, the source position, the message ID and the other extensions.
+
 ### Screenshots
 
 <table><tbody>

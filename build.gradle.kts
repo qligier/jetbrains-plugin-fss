@@ -27,6 +27,7 @@ repositories {
 // Configure project's dependencies
 dependencies {
     compileOnly("org.jetbrains:annotations:26.1.0")
+    implementation("dev.ohs.fhir:fhir-model:1.0.0")
 
     testImplementation("junit:junit:4.13.2")
 

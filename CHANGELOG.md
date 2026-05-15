@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   RuleSets, extensions, types, `Reference(…)` and `Canonical(…)` targets, instances and aliases, by name or by id, across
   the project.
 - Add a structure view for the `ig.ini` file, listing its sections and their properties.
+- Add a FHIR resource visualizer, in the new _Tools | FSH Toolkit_ menu, which opens a FHIR R4 resource from the open
+  file or from the clipboard. Only the `OperationOutcome` resource is supported for now: its issues are listed with
+  their severity, location and code, can be searched and filtered by severity, and the details of each issue are shown
+  next to the list. Long validator messages are split into readable lists, and the known issue extensions (source
+  position, message ID, issue source…) are shown, as well as any other extension.
 
 ## [0.1.0] - 2026-11-26
 
