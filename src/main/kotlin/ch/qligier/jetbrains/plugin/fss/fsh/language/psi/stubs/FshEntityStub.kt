@@ -12,6 +12,8 @@ import com.intellij.psi.stubs.StubElement
 /**
  * The stub of an FSH entity: what project-wide features need without parsing the file (go to symbol, reference resolution,
  * completion of entity names). Entities are direct children of the file, so the stub tree is one level deep.
+ *
+ * @see [Stub Indexes](https://plugins.jetbrains.com/docs/intellij/stub-indexes.html#stub-trees)
  */
 interface FshEntityStub : StubElement<FshNamedElement> {
     val kind: FshEntityKind

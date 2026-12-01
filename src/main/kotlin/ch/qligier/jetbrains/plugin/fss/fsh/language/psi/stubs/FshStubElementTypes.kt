@@ -13,7 +13,11 @@ import com.intellij.psi.stubs.*
 import com.intellij.psi.tree.IElementType
 import com.intellij.psi.tree.IStubFileElementType
 
-/** The element type factory that fsh.bnf names in `elementTypeFactory(".*_entity")`: every entity node type is a stub type. */
+/**
+ * The element type factory that fsh.bnf names in `elementTypeFactory(".*_entity")`: every entity node type is a stub type.
+ *
+ * @see [Stub Indexes](https://plugins.jetbrains.com/docs/intellij/stub-indexes.html#stubs-setup)
+ */
 object FshStubElementTypes {
     @JvmStatic
     fun factory(name: String): IElementType = FshEntityStubElementType(name)
@@ -21,7 +25,7 @@ object FshStubElementTypes {
 
 /** The FSH file's element type, with a stub tree. Bump [getStubVersion] whenever the stubs or the entity grammar change. */
 object FshFileStubElementType : IStubFileElementType<PsiFileStub<FshFile>>("FSH_FILE", FshLanguage) {
-    override fun getStubVersion(): Int = 1
+    override fun getStubVersion(): Int = 2
 
     override fun getExternalId(): String = "fsh.FILE"
 }
@@ -95,5 +99,6 @@ class FshEntityStubElementType(
         sink: IndexSink,
     ) {
         stub.name?.let { sink.occurrence(FshEntityNameIndex.KEY, it) }
+        stub.idValue?.let { sink.occurrence(FshEntityIdIndex.KEY, it) }
     }
 }

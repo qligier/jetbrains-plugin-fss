@@ -9,17 +9,17 @@ import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshTypes.*;
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.*;
-import com.intellij.psi.stubs.IStubElementType;
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.stubs.FshEntityStub;
+import com.intellij.psi.stubs.IStubElementType;
 
 public class FshMappingEntityImpl extends FshEntityImpl implements FshMappingEntity {
 
-  public FshMappingEntityImpl(ASTNode node) {
+  public FshMappingEntityImpl(@NotNull ASTNode node) {
     super(node);
   }
 
-  public FshMappingEntityImpl(FshEntityStub stub, IStubElementType stubType) {
-    super(stub, stubType);
+  public FshMappingEntityImpl(@NotNull FshEntityStub stub, @NotNull IStubElementType<?, ?> type) {
+    super(stub, type);
   }
 
   @Override

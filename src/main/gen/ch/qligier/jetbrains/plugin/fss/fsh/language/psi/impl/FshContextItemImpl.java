@@ -12,7 +12,7 @@ import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.*;
 
 public class FshContextItemImpl extends FshReferenceHostMixin implements FshContextItem {
 
-  public FshContextItemImpl(ASTNode node) {
+  public FshContextItemImpl(@NotNull ASTNode node) {
     super(node);
   }
 

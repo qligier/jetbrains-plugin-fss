@@ -59,6 +59,10 @@
         <stubElementTypeHolder class="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshTypes"
                                externalIdPrefix="fsh."/>
         <stubIndex implementation="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.stubs.FshEntityNameIndex"/>
+        <stubIndex implementation="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.stubs.FshEntityIdIndex"/>
+        <psi.referenceContributor
+                language="FSH"
+                implementation="ch.qligier.jetbrains.plugin.fss.fsh.references.FshReferenceContributor"/>
         <lang.syntaxHighlighterFactory
                 language="FSH"
                 implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.language.highlighter.FshSyntaxHighlighterFactory"/>

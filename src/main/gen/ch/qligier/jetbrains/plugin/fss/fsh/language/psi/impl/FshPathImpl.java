@@ -12,7 +12,7 @@ import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.*;
 
 public class FshPathImpl extends FshReferenceHostMixin implements FshPath {
 
-  public FshPathImpl(ASTNode node) {
+  public FshPathImpl(@NotNull ASTNode node) {
     super(node);
   }
 

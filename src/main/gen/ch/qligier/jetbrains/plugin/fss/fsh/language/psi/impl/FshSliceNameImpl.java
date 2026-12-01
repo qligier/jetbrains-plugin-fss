@@ -8,10 +8,9 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshTypes.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.*;
 
-public class FshSliceNameImpl extends ASTWrapperPsiElement implements FshSliceName {
+public class FshSliceNameImpl extends FshReferenceHostMixin implements FshSliceName {
 
   public FshSliceNameImpl(@NotNull ASTNode node) {
     super(node);

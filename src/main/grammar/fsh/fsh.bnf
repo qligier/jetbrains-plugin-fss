@@ -120,7 +120,7 @@
   stubClass("entity|.*_entity")="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.stubs.FshEntityStub"
   elementTypeFactory(".*_entity")="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.stubs.FshStubElementTypes.factory"
   // Nodes that host references contributed by the plugin (FshReferenceHostMixin, design doc §7)
-  mixin("name_ref|value_set_ref|invariant_ref|rule_set_ref|type_ref|extension_ref|system_ref|reference_target|path|code_value|content_reference_target|context_item|alias_value")="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.impl.FshReferenceHostMixin"
+  mixin("name_ref|value_set_ref|invariant_ref|rule_set_ref|type_ref|extension_ref|slice_name|system_ref|reference_target|path|codes|code_value|content_reference_target|context_item|alias_value")="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.impl.FshReferenceHostMixin"
 
   // Comment binding (D11, FshBinders): comment lines right above an entity belong to it; a comment at the end of a rule or
   // metadata line belongs to that rule or metadata
