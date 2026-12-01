@@ -11,10 +11,14 @@ import com.intellij.psi.impl.source.resolve.reference.ReferenceProvidersRegistry
 
 /**
  * Base class of the nodes that host references (`mixin` in fsh.bnf): names of entities and RuleSets, value sets, invariants,
- * types, extensions, code systems, reference targets, paths, codes, contentReference targets, Context items and alias values.
+ * types, extensions, `contains` slice names, code systems, reference targets, paths, codes (in rules and in values),
+ * contentReference targets, Context items and alias values.
  *
- * The references themselves come from the plugin's `psi.referenceContributor`s, so the PSI classes need no change when the plugin
+ * The references themselves come from the plugin's `psi.referenceContributor`s
+ * ([ch.qligier.jetbrains.plugin.fss.fsh.references.FshReferenceContributor]), so the PSI classes need no change when the plugin
  * adds or refines them.
+ *
+ * @see [PSI References](https://plugins.jetbrains.com/docs/intellij/psi-references.html#contributed-references)
  */
 abstract class FshReferenceHostMixin(
     node: ASTNode,

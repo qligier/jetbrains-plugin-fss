@@ -12,7 +12,7 @@ import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.*;
 
 public class FshNameRefImpl extends FshReferenceHostMixin implements FshNameRef {
 
-  public FshNameRefImpl(ASTNode node) {
+  public FshNameRefImpl(@NotNull ASTNode node) {
     super(node);
   }
 

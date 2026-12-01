@@ -8,10 +8,9 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshTypes.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.*;
 
-public class FshCodesImpl extends ASTWrapperPsiElement implements FshCodes {
+public class FshCodesImpl extends FshReferenceHostMixin implements FshCodes {
 
   public FshCodesImpl(@NotNull ASTNode node) {
     super(node);

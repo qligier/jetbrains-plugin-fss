@@ -10,7 +10,11 @@ import com.intellij.psi.stubs.StringStubIndexExtension
 import com.intellij.psi.stubs.StubIndex
 import com.intellij.psi.stubs.StubIndexKey
 
-/** Project-wide index of FSH entities by declared name (an Alias by its `$name`). Registered as a `stubIndex` in plugin.xml. */
+/**
+ * Project-wide index of FSH entities by declared name (an Alias by its `$name`). Registered as a `stubIndex` in plugin.xml.
+ *
+ * @see [Stub Indexes](https://plugins.jetbrains.com/docs/intellij/stub-indexes.html#stub-indexes)
+ */
 internal class FshEntityNameIndex : StringStubIndexExtension<FshNamedElement>() {
     override fun getKey(): StubIndexKey<String, FshNamedElement> = KEY
 

@@ -614,7 +614,7 @@ The PSI is the contract with the plugin. It follows the plugin's existing conven
 | `FshNamedElement` | `implements("entity|.*_entity")` | `NavigatablePsiElement`, `PsiNameIdentifierOwner` and `StubBasedPsiElement<FshEntityStub>`, plus `getEntityKind()` (enum `FshEntityKind`), `getEntityType()` (the keyword), and the `Id`, `Parent` and `InstanceOf` values |
 | `FshEntityMixin` | `mixin("entity")` | name identifier (`entity_name`), rename (parses `Keyword: newName` and swaps the name node), presentation (name, entity type, icon), and a navigation offset on the name rather than on the comments bound to the entity (D11) |
 | `FshFile.getEntities()` | hand-written | the file's entities, read from the stub tree when the file is not parsed |
-| `FshReferenceHostMixin` | `mixin(…)` on 13 node types | `ContributedReferenceHost`: references come from the plugin's `psi.referenceContributor`s |
+| `FshReferenceHostMixin` | `mixin(…)` on 15 node types | `ContributedReferenceHost`: references come from the plugin's `psi.referenceContributor`s |
 | icons | `FshEntityKind.icon` | `icons/<kind>.svg`, from the plugin's resources (null in the sandbox, which has none) |
 
 **Named in the BNF, not in `methods=[…]`**. The `dev-2026` grammar declared helpers with `methods=[…]` and a `psiImplUtilClass`, which only
@@ -656,6 +656,30 @@ These nodes host `PsiReference`s, implemented in the plugin:
   - `insert` RuleSet names;
   - `contains … named` extensions.
 
+**Implemented** (`fsh.references`): `FshReferenceContributor` gives every host node an `FshEntityReference` per name it holds,
+with the kinds of entity that SUSHI looks for at that position, by priority:
+
+| Host | Kinds, by priority |
+|---|---|
+| `Parent:` value | Alias, the entity's own kind, then Profile, Extension, Logical, Resource |
+| `InstanceOf:` and `Source:` values, `only` and add-element types, `Canonical(…)` types | Alias, Profile, Extension, Logical, Resource |
+| `Reference(…)` types | Alias, Profile, Logical, Resource |
+| `Reference(…)` values, name values in assignment and caret rules | Alias, Instance |
+| `Canonical(…)` values | Alias, Profile, Extension, Logical, Resource, ValueSet, CodeSystem, Instance |
+| `from` and `valueset` value sets | Alias, ValueSet |
+| `system` code systems, the system part of codes (in values and in `codes`) | Alias, CodeSystem |
+| `obeys` invariants, `insert` RuleSets | Invariant; RuleSet |
+| `contains … named` extensions, `contains` slice names and path brackets on `extension` and `modifierExtension`, unquoted `Context:` items | Alias, Extension |
+| other path brackets starting with `$` | Alias |
+
+`FshEntityLookup` resolves a name through the stub indexes, as SUSHI's `FSHTank.fish`: by name (`FshEntityNameIndex`) or by `Id:`
+(`FshEntityIdIndex`, for the kinds that have an id), and the first kind with a match wins. References are soft and drop a
+`|version` suffix. Canonical URLs are not resolved (they need the `canonical` of `sushi-config.yaml`). `slice_name` and `codes`
+joined the hosts for this.
+
+Platform documentation: [References and Resolve](https://plugins.jetbrains.com/docs/intellij/references-and-resolve.html),
+[PSI References](https://plugins.jetbrains.com/docs/intellij/psi-references.html#contributed-references).
+
 ### PSI utilities (M3)
 
 Structure inside tokens and across rules comes from utilities in `psi.util`, not from the grammar (D2, D12). They mirror SUSHI's
@@ -677,6 +701,7 @@ Aliases are not resolved by these utilities: the plugin resolves them through re
 Entities are direct children of the file, which suits stub indexing. Each stub holds the kind, name, `Id`, `Parent` and
 `InstanceOf`, and serves project-wide lookup: go-to-symbol, reference resolution without parsing every file, and completion of
 entity names. The stub element types are hand-written and plugged in through `elementTypeFactory` and `stubClass`.
+Platform documentation: [Stub Indexes](https://plugins.jetbrains.com/docs/intellij/stub-indexes.html).
 
 **Implemented in M6** (`psi.stubs`):
 
@@ -686,7 +711,8 @@ entity names. The stub element types are hand-written and plugged in through `el
   kind and metadata values from the stub when there is one.
 - `FshParserDefinition.FILE` is `FshFileStubElementType`, an `IStubFileElementType`. Bump its stub version whenever the stubs or the
   entity grammar change.
-- `FshEntityNameIndex` indexes entities by declared name: `find(project, name)` and `allNames(project)`.
+- `FshEntityNameIndex` indexes entities by declared name: `find(project, name)` and `allNames(project)`. `FshEntityIdIndex`
+  indexes them by explicit `Id:` value.
 - The plugin registers `stubElementTypeHolder` (class `FshTypes`, prefix `fsh.`) and the `stubIndex`.
 - `FshPsiApiTest` checks all of this in a full platform fixture, with stub-only lookups through the index.
 

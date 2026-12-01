@@ -9,17 +9,17 @@ import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshTypes.*;
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.*;
-import com.intellij.psi.stubs.IStubElementType;
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.stubs.FshEntityStub;
+import com.intellij.psi.stubs.IStubElementType;
 
 public class FshParamRuleSetEntityImpl extends FshEntityImpl implements FshParamRuleSetEntity {
 
-  public FshParamRuleSetEntityImpl(ASTNode node) {
+  public FshParamRuleSetEntityImpl(@NotNull ASTNode node) {
     super(node);
   }
 
-  public FshParamRuleSetEntityImpl(FshEntityStub stub, IStubElementType stubType) {
-    super(stub, stubType);
+  public FshParamRuleSetEntityImpl(@NotNull FshEntityStub stub, @NotNull IStubElementType<?, ?> type) {
+    super(stub, type);
   }
 
   @Override
