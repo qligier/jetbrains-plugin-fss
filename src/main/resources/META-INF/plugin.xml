@@ -117,6 +117,9 @@
         <lang.parserDefinition
                 language="IG_INI"
                 implementationClass="ch.qligier.jetbrains.plugin.fss.igini.language.parser.IniParserDefinition"/>
+        <lang.psiStructureViewFactory
+                language="IG_INI"
+                implementationClass="ch.qligier.jetbrains.plugin.fss.igini.structure.IgIniStructureViewFactory"/>
         <lang.syntaxHighlighterFactory
                 language="IG_INI"
                 implementationClass="ch.qligier.jetbrains.plugin.fss.igini.language.highlighter.IniSyntaxHighlighterFactory"/>

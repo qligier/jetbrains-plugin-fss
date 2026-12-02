@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Go to the declaration of FSH entities (Ctrl+click or Ctrl+B): parents, `InstanceOf`, value sets, code systems, invariants,
   RuleSets, extensions, types, `Reference(…)` and `Canonical(…)` targets, instances and aliases, by name or by id, across
   the project.
+- Add a structure view for the `ig.ini` file, listing its sections and their properties.
 
 ## [0.1.0] - 2026-11-26
 
@@ -83,6 +84,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial scaffold created
   from [IntelliJ Platform Plugin Template](https://github.com/JetBrains/intellij-platform-plugin-template)
+
+[Unreleased]: https://github.com/qligier/jetbrains-plugin-fss/compare/v0.1.0...HEAD
 
 [0.1.0]: https://github.com/qligier/jetbrains-plugin-fss/compare/v0.0.7...v0.1.0
 

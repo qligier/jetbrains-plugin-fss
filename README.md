@@ -25,7 +25,8 @@ For the `ig.ini` file:
 
 - Syntax highlighting;
 - Auto-completion of the `IG.template` property value;
-- Annotations for missing required properties.
+- Annotations for missing required properties;
+- Structure view of the sections and their properties.
 
 For the `sushi-config.yaml` file:
 
