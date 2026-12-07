@@ -7,5 +7,56 @@
     <extensions defaultExtensionNs="JavaScript.JsonSchema">
         <!-- The sushi-config.yaml file -->
         <ProviderFactory implementation="ch.qligier.jetbrains.plugin.fss.sushiconfig.SushiConfigSchemaProviderFactory"/>
+        <!-- The publication-request.json file -->
+        <ProviderFactory implementation="ch.qligier.jetbrains.plugin.fss.publicationrequest.PublicationRequestSchemaProviderFactory"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- The publication-request.json file -->
+        <localInspection
+                language="JSON"
+                shortName="PublicationRequestMissingProperty"
+                displayName="Missing property"
+                groupPath="FHIR"
+                groupName="publication-request.json"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="ch.qligier.jetbrains.plugin.fss.publicationrequest.PublicationRequestMissingPropertyInspection"/>
+        <localInspection
+                language="JSON"
+                shortName="PublicationRequestForbiddenProperty"
+                displayName="Property not allowed in this publication"
+                groupPath="FHIR"
+                groupName="publication-request.json"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="ch.qligier.jetbrains.plugin.fss.publicationrequest.PublicationRequestForbiddenPropertyInspection"/>
+        <localInspection
+                language="JSON"
+                shortName="PublicationRequestInvalidValue"
+                displayName="Value rejected by the IG Publisher"
+                groupPath="FHIR"
+                groupName="publication-request.json"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="ch.qligier.jetbrains.plugin.fss.publicationrequest.PublicationRequestInvalidValueInspection"/>
+        <localInspection
+                language="JSON"
+                shortName="PublicationRequestIgMismatch"
+                displayName="Request not matching sushi-config.yaml"
+                groupPath="FHIR"
+                groupName="publication-request.json"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="ch.qligier.jetbrains.plugin.fss.publicationrequest.PublicationRequestIgMismatchInspection"/>
+        <localInspection
+                language="JSON"
+                shortName="PublicationRequestConvention"
+                displayName="Unusual version, path or description"
+                groupPath="FHIR"
+                groupName="publication-request.json"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="ch.qligier.jetbrains.plugin.fss.publicationrequest.PublicationRequestConventionInspection"/>
     </extensions>
 </idea-plugin>
