@@ -80,6 +80,15 @@
                 enabledByDefault="true"
                 level="ERROR"
                 implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.inspections.FshInvariantSeverityInspection"/>
+        <localInspection
+                language="FSH"
+                shortName="FshInstanceUsage"
+                displayName="Invalid instance usage"
+                groupPath="FHIR"
+                groupName="FSH"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.inspections.FshInstanceUsageInspection"/>
         <lang.syntaxHighlighterFactory
                 language="FSH"
                 implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.language.highlighter.FshSyntaxHighlighterFactory"/>
