@@ -99,6 +99,15 @@
                 implementation="ch.qligier.jetbrains.plugin.fss.fsh.language.highlighter.FshColorSettingsPage"/>
         <platform.backend.documentation.targetProvider
                 implementation="ch.qligier.jetbrains.plugin.fss.fsh.documentation.FshInsertDocumentationTargetProvider"/>
+        <codeInsight.declarativeInlayProvider
+                language="FSH"
+                implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.hints.FshInsertParameterHintsProvider"
+                isEnabledByDefault="true"
+                group="PARAMETERS_GROUP"
+                providerId="fsh.insert.parameters"
+                bundle="messages.FshBundle"
+                nameKey="inlay.insert.parameters.name"
+                descriptionKey="inlay.insert.parameters.description"/>
         <additionalTextAttributes scheme="Default" file="colorSchemes/FshDefault.xml"/>
         <additionalTextAttributes scheme="Darcula" file="colorSchemes/FshDarcula.xml"/>
 

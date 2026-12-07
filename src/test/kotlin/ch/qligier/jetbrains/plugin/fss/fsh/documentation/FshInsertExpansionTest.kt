@@ -4,7 +4,10 @@
 
 package ch.qligier.jetbrains.plugin.fss.fsh.documentation
 
+import ch.qligier.jetbrains.plugin.fss.fsh.FshLanguage
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshInsertRule
+import com.intellij.psi.PsiFileFactory
+import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.psi.util.parentOfType
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 
@@ -103,6 +106,13 @@ class FshInsertExpansionTest : BasePlatformTestCase() {
 
     fun testUnknownRuleSet() {
         assertNull(expand("Profile: P\n* <caret>insert Missing(x)\n"))
+    }
+
+    fun testRuleSetOfAFileThatIsNotIndexed() {
+        val text = "RuleSet: RS(p)\n* {p} = 1\n\nProfile: P\n* insert RS(status)\n"
+        val file = PsiFileFactory.getInstance(project).createFileFromText("preview.fsh", FshLanguage, text)
+        val insert = PsiTreeUtil.findChildrenOfType(file, FshInsertRule::class.java).single()
+        assertEquals(listOf("* status = 1"), FshInsertExpansion.of(insert)?.rules)
     }
 
     fun testSubstitution() {

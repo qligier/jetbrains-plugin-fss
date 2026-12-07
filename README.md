@@ -22,6 +22,7 @@ This plugin adds, for FSH files:
 - Go to declaration (Ctrl+click) on the names and ids of FSH entities and aliases, across the project;
 - Quick documentation (on hover, or Ctrl+Q) of `insert` rules: the rules of the inserted RuleSet, with the arguments
   in place of the parameters, as SUSHI substitutes them;
+- Parameter name hints before the arguments of `insert` rules (`insert bundleEntry(type = Ingredient, id = Histidinum)`);
 - Auto-completion and validation of the severity of invariants (`#error` or `#warning`), in `Severity:` and in
   `* severity =` rules;
 - Auto-completion and validation of the usage of instances (`#example`, `#definition` or `#inline`).
