@@ -1,0 +1,5 @@
+FHIRPath File(0,1)
+  FhirPathEnvVariableExprImpl(ENV_VARIABLE_EXPR)(0,1)
+    PsiElement(FhirPathTokenType.%)('%')(0,1)
+    PsiErrorElement:<name> or <string> expected(1,1)
+      <empty list>

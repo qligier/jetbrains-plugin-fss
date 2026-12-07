@@ -56,6 +56,11 @@
         <codeInsight.lineMarkerProvider
                 language="FSH"
                 implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.structure.FshLineMarkerProvider"/>
+        <lang.ast.factory language="FSH"
+                          implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.impl.FshAstFactory"/>
+        <lang.elementManipulator forClass="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.impl.FshStringLiteral"
+                                 implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.impl.FshStringLiteralManipulator"/>
+        <multiHostInjector implementation="ch.qligier.jetbrains.plugin.fss.fsh.injection.FshFhirPathInjector"/>
         <stubElementTypeHolder class="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshTypes"
                                externalIdPrefix="fsh."/>
         <stubIndex implementation="ch.qligier.jetbrains.plugin.fss.fsh.language.psi.stubs.FshEntityNameIndex"/>
@@ -129,6 +134,24 @@
         <completion.contributor
                 language="IG_INI"
                 implementationClass="ch.qligier.jetbrains.plugin.fss.igini.IgIniCompletionContributor"/>
+
+        <!-- FHIRPath -->
+        <fileType name="FHIRPath"
+                  implementationClass="ch.qligier.jetbrains.plugin.fss.fhirpath.FhirPathFileType"
+                  fieldName="INSTANCE"
+                  language="FHIRPath"
+                  extensions="fhirpath"/>
+        <lang.parserDefinition language="FHIRPath"
+                               implementationClass="ch.qligier.jetbrains.plugin.fss.fhirpath.language.parser.FhirPathParserDefinition"/>
+        <lang.syntaxHighlighterFactory language="FHIRPath"
+                                       implementationClass="ch.qligier.jetbrains.plugin.fss.fhirpath.language.highlighter.FhirPathSyntaxHighlighterFactory"/>
+        <lang.braceMatcher language="FHIRPath"
+                           implementationClass="ch.qligier.jetbrains.plugin.fss.fhirpath.language.highlighter.FhirPathBraceMatcher"/>
+        <lang.ast.factory language="FHIRPath"
+                          implementationClass="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.impl.FhirPathAstFactory"/>
+        <lang.elementManipulator forClass="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.impl.FhirPathStringLiteral"
+                                 implementationClass="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.impl.FhirPathStringLiteralManipulator"/>
+        <multiHostInjector implementation="ch.qligier.jetbrains.plugin.fss.fhirpath.injection.FhirPathRegexInjector"/>
 
         <!-- The sushi-config.yaml file -->
         <!-- The inspection is only loaded when the YAML plugin is available -->

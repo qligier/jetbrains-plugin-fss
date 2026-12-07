@@ -1,0 +1,4 @@
+// Smoke test: comments, names, strings, numbers and symbols
+Patient.name.where(use = 'official' and given.exists()).given.first()
+  | %resource.text.`div`.descendants() /* union */
+  .select($this * 1.5 'mg') >= @2015-02-04T14:34:28Z and 1L != {}

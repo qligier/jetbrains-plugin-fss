@@ -1,0 +1,1 @@
+a as T + 1 is FHIR.string and a is T.b.where(x) and (a as `T`).b

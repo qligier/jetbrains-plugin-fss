@@ -1,0 +1,6 @@
+FHIRPath File(0,4)
+  FhirPathLiteralExprImpl(LITERAL_EXPR)(0,1)
+    PsiElement(FhirPathTokenType.INTEGER)('5')(0,1)
+  PsiWhiteSpace(' ')(1,2)
+  PsiErrorElement:<operator> or <string> expected, got 'mg'(2,4)
+    PsiElement(FhirPathTokenType.IDENTIFIER)('mg')(2,4)

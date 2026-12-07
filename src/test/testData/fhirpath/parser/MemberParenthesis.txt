@@ -1,0 +1,12 @@
+FHIRPath File(0,5)
+  FhirPathInvocationExprImpl(INVOCATION_EXPR)(0,5)
+    FhirPathInvocationExprImpl(INVOCATION_EXPR)(0,1)
+      PsiElement(FhirPathTokenType.IDENTIFIER)('a')(0,1)
+    PsiElement(FhirPathTokenType..)('.')(1,2)
+    PsiErrorElement:<name> or <special variable> expected, got '('(2,2)
+      <empty list>
+    FhirPathArgumentListImpl(ARGUMENT_LIST)(2,5)
+      PsiElement(FhirPathTokenType.()('(')(2,3)
+      FhirPathInvocationExprImpl(INVOCATION_EXPR)(3,4)
+        PsiElement(FhirPathTokenType.IDENTIFIER)('b')(3,4)
+      PsiElement(FhirPathTokenType.))(')')(4,5)
