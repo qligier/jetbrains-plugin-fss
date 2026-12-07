@@ -11,4 +11,10 @@
             <option name="FONT_TYPE" value="1"/>
         </value>
     </option>
+    <!-- RuleSet parameters and their {param} placeholders: amber (their fallback, the parameter color, has none) -->
+    <option name="FSH_RULESET_PARAMETER">
+        <value>
+            <option name="FOREGROUND" value="F2C55C"/>
+        </value>
+    </option>
 </list>

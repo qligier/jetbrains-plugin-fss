@@ -30,6 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   without the publication history: properties missing or not allowed for a withdrawal or a first publication, a
   version that is not SemVer, an absolute `changes` URL, quotes in `descmd`, a package id, version or path that do not
   match `sushi-config.yaml`, and an unusual version label or path. Quick fixes add, remove or replace the property.
+- Highlight the parameters of parameterized FSH RuleSets, in the declaration and as `{param}` placeholders in the body,
+  even inside strings, codes and words, wherever SUSHI substitutes them (not in comments). Their color is set in
+  _Settings | Editor | Color Scheme | FSH_, under "RuleSet parameter".
 
 ## [0.1.0] - 2026-11-26
 

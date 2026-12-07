@@ -17,7 +17,7 @@ tools, the _ig.ini_ file, the [FHIRPath language](https://hl7.org/fhirpath/), an
 
 This plugin adds, for FSH files:
 
-- Syntax highlighting;
+- Syntax highlighting, including the parameters of parameterized RuleSets and their `{param}` placeholders;
 - Block and line commenting actions (`Comment with Line Comment` and `Comment with Block Comment`);
 - Go to declaration (Ctrl+click) on the names and ids of FSH entities and aliases, across the project;
 - Auto-completion and validation of the severity of invariants (`#error` or `#warning`), in `Severity:` and in

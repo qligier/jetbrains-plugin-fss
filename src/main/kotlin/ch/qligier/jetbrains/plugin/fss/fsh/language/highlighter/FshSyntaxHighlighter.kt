@@ -88,6 +88,13 @@ class FshSyntaxHighlighter : SyntaxHighlighterBase() {
         @JvmField
         val ENTITY_NAME = createTextAttributesKey("FSH_ENTITY_NAME", DefaultLanguageHighlighterColors.CLASS_NAME)
 
+        /**
+         * A parameter of a RuleSet declaration and its `{param}` placeholders, applied by [FshHighlightingAnnotator]. Colored in the
+         * bundled schemes (colorSchemes/FshDefault.xml and FshDarcula.xml); its fallback, the parameter color, has no color there.
+         */
+        @JvmField
+        val RULESET_PARAMETER = createTextAttributesKey("FSH_RULESET_PARAMETER", DefaultLanguageHighlighterColors.PARAMETER)
+
         // Symbols
         @JvmField
         val RULE_MARKER = createTextAttributesKey("FSH_RULE_MARKER", DefaultLanguageHighlighterColors.OPERATION_SIGN)
