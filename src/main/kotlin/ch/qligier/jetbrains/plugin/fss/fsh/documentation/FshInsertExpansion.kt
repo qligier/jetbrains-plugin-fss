@@ -7,6 +7,8 @@ package ch.qligier.jetbrains.plugin.fss.fsh.documentation
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshArgument
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshArgumentList
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshEntity
+import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshEntityKind
+import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshFile
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshInsertRule
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshParamRuleSetEntity
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshRule
@@ -47,16 +49,9 @@ internal class FshInsertExpansion(
 
         /** The expansion of [insert], or null when its RuleSet cannot be found in the project. */
         fun of(insert: FshInsertRule): FshInsertExpansion? {
-            val reference = insert.ruleSetRef ?: return null
-            val name = reference.text
+            val name = insert.ruleSetRef?.text ?: return null
+            val ruleSet = ruleSet(insert) ?: return null
             val arguments = insert.argumentList?.let(::arguments)
-            val candidates =
-                reference.references
-                    .filterIsInstance<PsiPolyVariantReference>()
-                    .flatMap { it.multiResolve(false).toList() }
-                    .mapNotNull { it.element as? FshEntity }
-            // With arguments, SUSHI looks for a parameterized RuleSet; without, for a RuleSet without parameters
-            val ruleSet = candidates.firstOrNull { (it is FshParamRuleSetEntity) == (arguments != null) } ?: candidates.firstOrNull() ?: return null
             val parameters = (ruleSet as? FshParamRuleSetEntity)?.parameterList?.parameterList?.map { it.text }
             val rules = rules(ruleSet)
             val problem =
@@ -84,6 +79,29 @@ internal class FshInsertExpansion(
                     rules
                 }
             return FshInsertExpansion(ruleSet, parameters, arguments, expanded, problem)
+        }
+
+        /**
+         * The RuleSet that [insert] inserts, or null when the project has none of that name. With arguments, SUSHI looks for a
+         * parameterized RuleSet; without, for a RuleSet without parameters: that one is preferred when both exist. In a file that is
+         * not indexed (the inlay hints preview, a scratch file), the RuleSets of the same file are used.
+         */
+        fun ruleSet(insert: FshInsertRule): FshEntity? {
+            val reference = insert.ruleSetRef ?: return null
+            val candidates =
+                reference.references
+                    .filterIsInstance<PsiPolyVariantReference>()
+                    .flatMap { it.multiResolve(false).toList() }
+                    .mapNotNull { it.element as? FshEntity }
+                    .ifEmpty {
+                        (insert.containingFile as? FshFile)
+                            ?.getEntities()
+                            .orEmpty()
+                            .filterIsInstance<FshEntity>()
+                            .filter { it.getEntityKind() == FshEntityKind.RULE_SET && it.name == reference.text }
+                    }
+            val withArguments = insert.argumentList != null
+            return candidates.firstOrNull { (it is FshParamRuleSetEntity) == withArguments } ?: candidates.firstOrNull()
         }
 
         private fun count(size: Int) = if (size == 1) "1 argument" else "$size arguments"
@@ -123,21 +141,24 @@ internal class FshInsertExpansion(
         }
 
         /** The values of the arguments, as SUSHI reads them (`parseInsertRuleParams`): an empty argument is an empty value. */
-        fun arguments(list: FshArgumentList): List<String> {
-            val values = ArrayList<String>()
-            var current = ""
+        fun arguments(list: FshArgumentList): List<String> = argumentSlots(list).map { it?.let(::argumentValue).orEmpty() }
+
+        /** The arguments of [list] in order, one per slot between the commas: null for an empty argument (`RS(a, , c)`). */
+        fun argumentSlots(list: FshArgumentList): List<FshArgument?> {
+            val slots = ArrayList<FshArgument?>()
+            var current: FshArgument? = null
             var child = list.firstChild
             while (child != null) {
                 if (child is FshArgument) {
-                    current = argumentValue(child)
+                    current = child
                 } else if (child.node.elementType == FshTypes.COMMA) {
-                    values += current
-                    current = ""
+                    slots += current
+                    current = null
                 }
                 child = child.nextSibling
             }
-            values += current
-            return values
+            slots += current
+            return slots
         }
 
         private fun argumentValue(argument: FshArgument): String {

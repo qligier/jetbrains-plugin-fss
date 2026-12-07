@@ -37,6 +37,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the RuleSet, with the arguments in place of the parameters, as SUSHI reads and substitutes them (escapes, `[[ ]]`
   arguments, `{ param }` with spaces, insert rules in the RuleSet). It also tells why SUSHI would not insert it: a
   wrong number of arguments, or arguments for a RuleSet without parameters.
+- Show the parameter names of the RuleSet as inlay hints before the arguments of FSH `insert` rules
+  (`insert bundleEntry(type = Ingredient, id = Histidinum)`); Ctrl+click on a hint goes to the parameter. An argument
+  that is already the parameter name gets no hint. They can be turned off in
+  _Settings | Editor | Inlay Hints | Parameter names_.
 
 ## [0.1.0] - 2026-11-26
 
