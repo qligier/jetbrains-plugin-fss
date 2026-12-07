@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add the auto-completion of the severity of FSH invariants, `#error` or `#warning`, in the `Severity:` metadata and in
   `* severity =` rules. The codes also match when typed without their `#`. An inspection reports any other value, and a
   second value in `Severity:`, with a quick fix to replace an invalid value (`#Error`, `error`…) with the right code.
+- Add the same auto-completion and inspection for the `Usage:` of FSH instances: `#example`, `#definition` or `#inline`.
 
 ## [0.1.0] - 2026-11-26
 

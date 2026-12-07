@@ -4,7 +4,7 @@
 package ch.qligier.jetbrains.plugin.fss.fsh.completion
 
 import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.FshValue
-import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.util.FshInvariantSeverity
+import ch.qligier.jetbrains.plugin.fss.fsh.language.psi.util.FshCodedMetadata
 import com.intellij.codeInsight.completion.CompletionContributor
 import com.intellij.codeInsight.completion.CompletionParameters
 import com.intellij.codeInsight.completion.CompletionProvider
@@ -25,15 +25,16 @@ internal class FshCompletionContributor :
     CompletionContributor(),
     DumbAware {
     init {
-        extend(CompletionType.BASIC, PlatformPatterns.psiElement(), FshSeverityCompletionProvider)
+        extend(CompletionType.BASIC, PlatformPatterns.psiElement(), FshCodedMetadataCompletionProvider)
     }
 }
 
 /**
- * Completes the severity of an Invariant, in its `Severity:` metadata or in a `* severity =` rule, with the codes of FHIR's
- * constraint-severity value set: `#error` and `#warning`. They match with or without the `#` typed (`Severity: err`).
+ * Completes the properties whose value is one code of a fixed list ([FshCodedMetadata]): the severity of an Invariant (`#error`,
+ * `#warning`) and the usage of an Instance (`#example`, `#definition`, `#inline`). The codes match with or without the `#` typed
+ * (`Severity: err`).
  */
-internal object FshSeverityCompletionProvider : CompletionProvider<CompletionParameters>() {
+internal object FshCodedMetadataCompletionProvider : CompletionProvider<CompletionParameters>() {
     /** A code being typed: an optional `#` and letters. Anything else (a string, a system before the `#`) gets no completion. */
     private val PREFIX = Regex("#?[A-Za-z]*")
 
@@ -44,14 +45,14 @@ internal object FshSeverityCompletionProvider : CompletionProvider<CompletionPar
     ) {
         val position = parameters.position
         val value = position.parentOfType<FshValue>() ?: return
-        if (!FshInvariantSeverity.isSeverity(value)) return
+        val metadata = FshCodedMetadata.of(value) ?: return
         // The whole token up to the caret, `#` included, so that it is replaced by the code
         val end = (parameters.offset - position.textRange.startOffset).coerceIn(0, position.textLength)
         val prefix = position.text.substring(0, end)
         if (!PREFIX.matches(prefix)) return
 
         val codes = result.withPrefixMatcher(prefix)
-        for (code in FshInvariantSeverity.CODES) {
+        for (code in metadata.codes) {
             codes.addElement(LookupElementBuilder.create("#$code").withLookupString(code))
         }
     }
