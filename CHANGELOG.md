@@ -25,6 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `* severity =` rules. The codes also match when typed without their `#`. An inspection reports any other value, and a
   second value in `Severity:`, with a quick fix to replace an invalid value (`#Error`, `error`…) with the right code.
 - Add the same auto-completion and inspection for the `Usage:` of FSH instances: `#example`, `#definition` or `#inline`.
+- Add support for the `publication-request.json` file: a JSON Schema for the auto-completion, documentation and
+  validation of its properties, and inspections (under "FHIR") for what the IG Publisher checks before a publication,
+  without the publication history: properties missing or not allowed for a withdrawal or a first publication, a
+  version that is not SemVer, an absolute `changes` URL, quotes in `descmd`, a package id, version or path that do not
+  match `sushi-config.yaml`, and an unusual version label or path. Quick fixes add, remove or replace the property.
 
 ## [0.1.0] - 2026-11-26
 

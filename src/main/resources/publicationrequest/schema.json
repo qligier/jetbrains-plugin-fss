@@ -1,0 +1,160 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/qligier/jetbrains-plugin-fss/refs/heads/master/src/main/resources/publicationrequest/schema.json",
+    "title": "publication-request.json",
+    "description": "A request to publish a release of an implementation guide with the IG Publisher. The rules that depend on other properties (withdrawals, first publication) or on sushi-config.yaml are checked by the plugin's inspections.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "package-id",
+        "version",
+        "mode",
+        "sequence"
+    ],
+    "properties": {
+        "package-id": {
+            "description": "The package id of the IG, cross-checked with the IG itself.",
+            "type": "string",
+            "minLength": 1
+        },
+        "version": {
+            "description": "The version to release, in SemVer. It must be the version of the IG itself. A withdrawal uses '{version}-withdrawal'.",
+            "type": "string",
+            "minLength": 1
+        },
+        "path": {
+            "description": "The full URL where this release will be published: the canonical URL of the IG followed by a code, usually the version or the sequence. Not allowed for a withdrawal.",
+            "type": "string",
+            "format": "uri"
+        },
+        "mode": {
+            "description": "How the release is published.",
+            "type": "string",
+            "enum": [
+                "working",
+                "milestone",
+                "technical-correction",
+                "withdrawal"
+            ],
+            "x-intellij-enum-metadata": {
+                "working": {
+                    "description": "Published at 'path' only, without changing the current version of the IG"
+                },
+                "milestone": {
+                    "description": "Also published at the canonical URL, as the current version; usually ends a sequence"
+                },
+                "technical-correction": {
+                    "description": "Replaces the current version without a new path (for HL7 IGs, only with the approval of the TSC)"
+                },
+                "withdrawal": {
+                    "description": "Withdraws the IG"
+                }
+            }
+        },
+        "status": {
+            "description": "The status of this release. Required, except for a withdrawal.",
+            "type": "string",
+            "enum": [
+                "release",
+                "trial-use",
+                "update",
+                "preview",
+                "ballot",
+                "draft",
+                "normative+trial-use",
+                "normative",
+                "informative",
+                "public-comment",
+                "withdrawn"
+            ]
+        },
+        "sequence": {
+            "description": "The series of releases this release belongs to, such as 'STU 1': the history page groups releases by sequence. Use 'Releases' or 'Publications' when there is no such series.",
+            "type": "string",
+            "minLength": 1
+        },
+        "desc": {
+            "description": "A short plain text description of the release. 'desc', 'descmd' or both are required; providing both is recommended.",
+            "type": "string"
+        },
+        "descmd": {
+            "description": "A markdown (CommonMark) description of the release, preferred to 'desc' in most places. '@file.md' reads it from a file next to publication-request.json. It cannot contain ' or \".",
+            "type": "string"
+        },
+        "changes": {
+            "description": "A relative link into the IG to the list of changes of this release, such as 'changes.html#1.0.0'.",
+            "type": "string"
+        },
+        "first": {
+            "description": "Whether this is the very first publication of the IG. If true, 'title', 'category', 'introduction', 'ci-build', 'registry-description', 'registry-country' and 'registry-authority' are required.",
+            "type": "boolean"
+        },
+        "title": {
+            "description": "The human readable name of the IG. First publication only.",
+            "type": "string"
+        },
+        "category": {
+            "description": "The category of the IG in the FHIR IG registry (fhir.org/guides/registry). First publication only.",
+            "type": "string"
+        },
+        "introduction": {
+            "description": "A human readable description of the intent of the IG, shown on the history page. First publication only.",
+            "type": "string"
+        },
+        "ci-build": {
+            "description": "The URL of the continuous integration build of the IG, such as 'https://build.fhir.org/ig/{org}/{repo}'. First publication only.",
+            "type": "string",
+            "format": "uri"
+        },
+        "registry-description": {
+            "description": "The short description of the IG (not of this release) in the FHIR IG registry. Required for the first publication.",
+            "type": "string"
+        },
+        "registry-country": {
+            "description": "The two-letter country code of the IG in the FHIR IG registry. Required for the first publication.",
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$"
+        },
+        "registry-authority": {
+            "description": "The authority of the IG in the FHIR IG registry, one of the authorities already listed there. Required for the first publication.",
+            "type": "string"
+        },
+        "registry-reason": {
+            "description": "A short reason for the withdrawal, for the FHIR IG registry. Required for a withdrawal.",
+            "type": "string"
+        },
+        "replacement": {
+            "description": "The URL of the IG that replaces a withdrawn IG, if known.",
+            "type": "string",
+            "format": "uri"
+        },
+        "related": {
+            "description": "The version of each related IG declared by the IG, by its code.",
+            "type": "object",
+            "additionalProperties": {
+                "type": "string"
+            }
+        },
+        "movedFrom": {
+            "description": "The previous canonical URL of an IG whose identity changes but keeps a single history. Only for the first publication at the new location, with \"first\": false.",
+            "type": "string",
+            "format": "uri"
+        },
+        "previouslyPublishedAs": {
+            "description": "The canonical URL of the IG that this new IG replaces. Only with \"first\": true.",
+            "type": "string",
+            "format": "uri"
+        },
+        "allow-current-dependencies": {
+            "description": "Allows dependencies on 'current' (ci-build) versions of other packages.",
+            "type": "boolean"
+        },
+        "publish-pattern": {
+            "description": "'current-only' publishes only the current version, without a version history. Only used for the first publication.",
+            "type": "string",
+            "enum": [
+                "current-only"
+            ]
+        }
+    }
+}

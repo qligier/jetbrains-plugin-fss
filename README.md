@@ -39,6 +39,13 @@ For the `sushi-config.yaml` file:
 - Auto-completion for some properties (through a JSON Schema);
 - Validation of some property values (through a JSON Schema).
 
+For the `publication-request.json` file:
+
+- Auto-completion, documentation and validation of the properties (through a JSON Schema);
+- Inspections for what the IG Publisher checks before a publication: properties missing or not allowed for a
+  withdrawal or a first publication, invalid values, a package id, version or path that do not match
+  `sushi-config.yaml`, and an unusual version label or path, with quick fixes.
+
 For FHIRPath expressions, in `.fhirpath` files and in the `Expression:` of FSH invariants:
 
 - Syntax highlighting;
