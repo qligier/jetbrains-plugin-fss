@@ -68,6 +68,9 @@
         <psi.referenceContributor
                 language="FSH"
                 implementation="ch.qligier.jetbrains.plugin.fss.fsh.references.FshReferenceContributor"/>
+        <completion.contributor
+                language="FSH"
+                implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.completion.FshCompletionContributor"/>
         <lang.syntaxHighlighterFactory
                 language="FSH"
                 implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.language.highlighter.FshSyntaxHighlighterFactory"/>

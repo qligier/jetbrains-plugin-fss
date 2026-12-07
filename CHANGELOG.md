@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   syntax errors and brace matching. The regular expressions given to `matches()`, `matchesFull()` and
   `replaceMatches()` are highlighted as regular expressions. The parser follows the FHIRPath 3.1.0 ballot grammar,
   which also accepts every FHIRPath 2.0.0 expression.
+- Add the auto-completion of the severity of FSH invariants, `#error` or `#warning`, in the `Severity:` metadata and in
+  `* severity =` rules. The codes also match when typed without their `#`.
 
 ## [0.1.0] - 2026-11-26
 
