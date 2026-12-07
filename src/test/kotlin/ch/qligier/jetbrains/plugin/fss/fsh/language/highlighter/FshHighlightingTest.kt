@@ -82,5 +82,75 @@ class FshHighlightingTest : BasePlatformTestCase() {
         }
     }
 
+    fun testRuleSetParameters() {
+        val text =
+            """
+            RuleSet: RS(path, value)
+            * {path} = "Value: {value}, { path }"
+            * {path}.coding = ${'$'}sct#{value}
+            * item[{value}].text = "{other}"
+            * insert Other({value}, [[{path}, x]])
+            * code = "{}" // {path}
+            // {value}
+
+            RuleSet: Plain
+            * {path} = "{value}"
+            """.trimIndent()
+        val colored = parameterRanges(text)
+
+        fun at(
+            snippet: String,
+            occurrence: Int,
+        ): TextRange {
+            var start = -1
+            repeat(occurrence) { start = text.indexOf(snippet, start + 1) }
+            assertTrue("Occurrence $occurrence of $snippet", start >= 0)
+            return TextRange(start, start + snippet.length)
+        }
+        val expected =
+            listOf(
+                // The declaration
+                at("path", 1),
+                at("value", 1),
+                // A whole word, in a string, with spaces
+                at("{path}", 1),
+                at("{value}", 1),
+                at("{ path }", 1),
+                // Inside a word and a code
+                at("{path}", 2),
+                at("{value}", 2),
+                at("{value}", 3),
+                // Arguments of a nested insert, plain and bracketed
+                at("{value}", 4),
+                at("{path}", 3),
+            )
+        // Not `{other}` (not a parameter), `{}`, comments, nor the RuleSet without parameters
+        assertEquals(expected.sortedBy { it.startOffset }, colored)
+    }
+
+    fun testRuleSetParameterWithBrackets() {
+        val text = "RuleSet: RS([[a, b]], c)\n* x = \"{[[a, b]]} {c}\"\n"
+        val colored = parameterRanges(text)
+        assertEquals(listOf("[[a, b]]", "c", "{[[a, b]]}", "{c}"), colored.map { it.substring(text) })
+    }
+
+    fun testRuleSetParametersAreColoredInBundledSchemes() {
+        for (name in listOf("Default", "Darcula")) {
+            val scheme = EditorColorsManager.getInstance().getScheme(name)
+            assertNotNull("Scheme $name", scheme)
+            assertNotNull("Foreground in $name", scheme!!.getAttributes(FshSyntaxHighlighter.RULESET_PARAMETER).foregroundColor)
+        }
+    }
+
+    /** The ranges colored as RuleSet parameters, in order */
+    private fun parameterRanges(text: String): List<TextRange> {
+        myFixture.configureByText("test.fsh", text)
+        return myFixture
+            .doHighlighting()
+            .filter { it.forcedTextAttributesKey == FshSyntaxHighlighter.RULESET_PARAMETER }
+            .map { it.range() }
+            .sortedBy { it.startOffset }
+    }
+
     private fun HighlightInfo.range() = TextRange(startOffset, endOffset)
 }

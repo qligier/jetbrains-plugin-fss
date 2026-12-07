@@ -51,6 +51,7 @@ internal class FshColorSettingsPage : ColorSettingsPage {
                 AttributesDescriptor("Names//Name or path", FshSyntaxHighlighter.IDENTIFIER),
                 AttributesDescriptor("Names//Caret path", FshSyntaxHighlighter.CARET_PATH),
                 AttributesDescriptor("Names//RuleSet argument", FshSyntaxHighlighter.ARGUMENT),
+                AttributesDescriptor("Names//RuleSet parameter", FshSyntaxHighlighter.RULESET_PARAMETER),
                 AttributesDescriptor("Symbols//Rule marker", FshSyntaxHighlighter.RULE_MARKER),
                 AttributesDescriptor("Symbols//Operator", FshSyntaxHighlighter.OPERATOR),
                 AttributesDescriptor("Symbols//Comma", FshSyntaxHighlighter.COMMA),
@@ -64,6 +65,7 @@ internal class FshColorSettingsPage : ColorSettingsPage {
             mapOf(
                 "entity" to FshSyntaxHighlighter.ENTITY_NAME,
                 "name" to FshSyntaxHighlighter.IDENTIFIER,
+                "param" to FshSyntaxHighlighter.RULESET_PARAMETER,
             )
 
         private val DEMO_TEXT =
@@ -93,6 +95,10 @@ internal class FshColorSettingsPage : ColorSettingsPage {
             * include codes from system ${'$'}sct where concept is-a #404684003
             * exclude ${'$'}sct#123456 "Excluded code"
             * include codes from system http://example.org where display regex /^A.*/
+
+            RuleSet: <entity>MyRuleSet</entity>(<param>path</param>, <param>value</param>)
+            * <param>{path}</param>.code = #<param>{value}</param>
+            * <param>{path}</param>.display = "Code <param>{value}</param>"
             """.trimIndent()
     }
 }
