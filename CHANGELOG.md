@@ -22,7 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `replaceMatches()` are highlighted as regular expressions. The parser follows the FHIRPath 3.1.0 ballot grammar,
   which also accepts every FHIRPath 2.0.0 expression.
 - Add the auto-completion of the severity of FSH invariants, `#error` or `#warning`, in the `Severity:` metadata and in
-  `* severity =` rules. The codes also match when typed without their `#`.
+  `* severity =` rules. The codes also match when typed without their `#`. An inspection reports any other value, and a
+  second value in `Severity:`, with a quick fix to replace an invalid value (`#Error`, `error`…) with the right code.
 
 ## [0.1.0] - 2026-11-26
 
