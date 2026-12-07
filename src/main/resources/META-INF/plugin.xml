@@ -97,6 +97,8 @@
                 implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.language.highlighter.FshHighlightingAnnotator"/>
         <colorSettingsPage
                 implementation="ch.qligier.jetbrains.plugin.fss.fsh.language.highlighter.FshColorSettingsPage"/>
+        <platform.backend.documentation.targetProvider
+                implementation="ch.qligier.jetbrains.plugin.fss.fsh.documentation.FshInsertDocumentationTargetProvider"/>
         <additionalTextAttributes scheme="Default" file="colorSchemes/FshDefault.xml"/>
         <additionalTextAttributes scheme="Darcula" file="colorSchemes/FshDarcula.xml"/>
 

@@ -33,6 +33,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Highlight the parameters of parameterized FSH RuleSets, in the declaration and as `{param}` placeholders in the body,
   even inside strings, codes and words, wherever SUSHI substitutes them (not in comments). Their color is set in
   _Settings | Editor | Color Scheme | FSH_, under "RuleSet parameter".
+- Show the rules inserted by an FSH `insert` rule in its quick documentation (on hover, or with Ctrl+Q): the rules of
+  the RuleSet, with the arguments in place of the parameters, as SUSHI reads and substitutes them (escapes, `[[ ]]`
+  arguments, `{ param }` with spaces, insert rules in the RuleSet). It also tells why SUSHI would not insert it: a
+  wrong number of arguments, or arguments for a RuleSet without parameters.
 
 ## [0.1.0] - 2026-11-26
 

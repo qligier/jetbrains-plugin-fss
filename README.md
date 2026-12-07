@@ -20,6 +20,8 @@ This plugin adds, for FSH files:
 - Syntax highlighting, including the parameters of parameterized RuleSets and their `{param}` placeholders;
 - Block and line commenting actions (`Comment with Line Comment` and `Comment with Block Comment`);
 - Go to declaration (Ctrl+click) on the names and ids of FSH entities and aliases, across the project;
+- Quick documentation (on hover, or Ctrl+Q) of `insert` rules: the rules of the inserted RuleSet, with the arguments
+  in place of the parameters, as SUSHI substitutes them;
 - Auto-completion and validation of the severity of invariants (`#error` or `#warning`), in `Severity:` and in
   `* severity =` rules;
 - Auto-completion and validation of the usage of instances (`#example`, `#definition` or `#inline`).
