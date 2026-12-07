@@ -71,6 +71,15 @@
         <completion.contributor
                 language="FSH"
                 implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.completion.FshCompletionContributor"/>
+        <localInspection
+                language="FSH"
+                shortName="FshInvariantSeverity"
+                displayName="Invalid invariant severity"
+                groupPath="FHIR"
+                groupName="FSH"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.inspections.FshInvariantSeverityInspection"/>
         <lang.syntaxHighlighterFactory
                 language="FSH"
                 implementationClass="ch.qligier.jetbrains.plugin.fss.fsh.language.highlighter.FshSyntaxHighlighterFactory"/>
