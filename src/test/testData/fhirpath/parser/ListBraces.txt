@@ -1,0 +1,10 @@
+FHIRPath File(0,10)
+  FhirPathInstanceSelectorExprImpl(INSTANCE_SELECTOR_EXPR)(0,1)
+    PsiElement(FhirPathTokenType.{)('{')(0,1)
+    PsiErrorElement:<element selector>, ':' or '}' expected, got ''a''(1,1)
+      <empty list>
+  PsiElement(FhirPathTokenType.STRING)(''a'')(1,4)
+  PsiElement(FhirPathTokenType.,)(',')(4,5)
+  PsiWhiteSpace(' ')(5,6)
+  PsiElement(FhirPathTokenType.STRING)(''b'')(6,9)
+  PsiElement(FhirPathTokenType.})('}')(9,10)

@@ -1,0 +1,7 @@
+'a' '' 'a\'b' 'a\\' '\`\"\/\f\n\r\t' '\u0041\u00e9'
+'\q\d \u12 \uZZZZ'
+'a
+b'
+"double" "with \"escape\"" 'it''s'
+`div` `a b` `with \` backtick` `two
+lines`

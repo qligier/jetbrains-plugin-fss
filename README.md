@@ -2,7 +2,7 @@
 
 A plugin that adds support for the [FHIR® Shorthand language](https://build.fhir.org/ig/HL7/fhir-shorthand/index.html)
 (_FSH_), the [IG Publisher](https://github.com/HL7/fhir-ig-publisher) and [SUSHI](https://github.com/FHIR/sushi/)
-tools, the _ig.ini_ file, and provides some FHIR® utilities.
+tools, the _ig.ini_ file, the [FHIRPath language](https://hl7.org/fhirpath/), and provides some FHIR® utilities.
 
 <p align="center">
 
@@ -35,6 +35,13 @@ For the `sushi-config.yaml` file:
     - Properties used with a too-old FHIR version (e.g., `copyrightLabel` with FHIR R4);
 - Auto-completion for some properties (through a JSON Schema);
 - Validation of some property values (through a JSON Schema).
+
+For FHIRPath expressions, in `.fhirpath` files and in the `Expression:` of FSH invariants:
+
+- Syntax highlighting;
+- Syntax errors;
+- Brace matching;
+- Regular expression highlighting in the first argument of `matches()`, `matchesFull()` and `replaceMatches()`.
 
 FHIR® utilities:
 

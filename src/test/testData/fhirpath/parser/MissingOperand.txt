@@ -1,0 +1,8 @@
+FHIRPath File(0,5)
+  FhirPathAndExprImpl(AND_EXPR)(0,5)
+    FhirPathInvocationExprImpl(INVOCATION_EXPR)(0,1)
+      PsiElement(FhirPathTokenType.IDENTIFIER)('a')(0,1)
+    PsiWhiteSpace(' ')(1,2)
+    PsiElement(FhirPathTokenType.and)('and')(2,5)
+    PsiErrorElement:<expression> expected(5,5)
+      <empty list>

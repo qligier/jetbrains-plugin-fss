@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   their severity, location and code, can be searched and filtered by severity, and the details of each issue are shown
   next to the list. Long validator messages are split into readable lists, and the known issue extensions (source
   position, message ID, issue source…) are shown, as well as any other extension.
+- Add the FHIRPath language, in `.fhirpath` files and in the `Expression:` of FSH invariants: syntax highlighting,
+  syntax errors and brace matching. The regular expressions given to `matches()`, `matchesFull()` and
+  `replaceMatches()` are highlighted as regular expressions. The parser follows the FHIRPath 3.1.0 ballot grammar,
+  which also accepts every FHIRPath 2.0.0 expression.
 
 ## [0.1.0] - 2026-11-26
 

@@ -1,0 +1,216 @@
+/*
+ * Copyright 2026 Quentin Ligier. Use of this source code is governed by the MIT license.
+ */
+
+// Grammar-Kit grammar for FHIRPath (target: 3.1.0-ballot, a superset of 2.0.0). Plan: PLAN-fhirpath.md. Decisions:
+// docs/fhirpath-language.md section 5.
+// - F1, F9: Grammar-Kit's expression parsing. `expr` lists one rule per spec level, lowest priority first, then the primaries.
+//   Binary rules are left-associative loops; `type_expr`, `index_expr` and `qualified_invocation_expr` are postfix rules.
+// - F10: one INVOCATION_EXPR node for members, function calls and special variables, qualified or not (a fake rule).
+// - F4, F11: `is`, `as`, `in` and `contains` at the start of a term are names (the external `keywordName` remaps them to
+//   IDENTIFIER). Calendar units and sort directions are IDENTIFIERs matched by text (`calendarUnit`, `sortDirection`). A term that
+//   starts with a qualified name followed by `{` is an instance selector.
+// - F12: operators, `.`, `(`, `[` and `{` pin; junk inside brackets is one error element, up to the closer, brackets balanced.
+{
+  parserClass="ch.qligier.jetbrains.plugin.fss.fhirpath.language.parser.FhirPathParser"
+  parserUtilClass="ch.qligier.jetbrains.plugin.fss.fhirpath.language.parser.FhirPathParserUtil"
+  // The IDE's Grammar-Kit plugin names the parser's variables `b`, `l`, `r`: the same here, so that regenerating from the IDE
+  // gives the code this build generates
+  generate=[names="short"]
+
+  extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
+
+  psiClassPrefix="FhirPath"
+  psiImplClassSuffix="Impl"
+  psiPackage="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi"
+  psiImplPackage="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.impl"
+
+  elementTypeHolderClass="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.FhirPathTypes"
+  elementTypeClass="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.FhirPathElementType"
+  tokenTypeClass="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.FhirPathTokenType"
+
+  extends(".*_expr")=expr
+  name(".*expr")="expression"
+
+  // PSI API (M6, docs/fhirpath-language.md F10): the terms' accessors, with names, strings and constants decoded (FhirPathText)
+  implements("invocation_expr")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.FhirPathInvocation"
+  mixin("invocation_expr")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.impl.FhirPathInvocationMixin"
+  implements("env_variable_expr")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.FhirPathConstant"
+  mixin("env_variable_expr")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.impl.FhirPathConstantMixin"
+  implements("literal_expr|quantity_expr")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.FhirPathLiteral"
+  mixin("literal_expr|quantity_expr")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.impl.FhirPathLiteralMixin"
+  implements("type_specifier")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.FhirPathTypeName"
+  mixin("type_specifier")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.impl.FhirPathTypeNameMixin"
+  implements("element_selector")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.FhirPathSelectorElement"
+  mixin("element_selector")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.impl.FhirPathSelectorElementMixin"
+  implements("sort_argument")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.FhirPathSortKey"
+  mixin("sort_argument")="ch.qligier.jetbrains.plugin.fss.fhirpath.language.psi.impl.FhirPathSortKeyMixin"
+
+  // Punctuation and keywords are named by their text, as in the FSH grammar, so that error messages read "')' expected"
+  tokens=[
+    // trivia (WHITE_SPACE is TokenType.WHITE_SPACE)
+    LINE_COMMENT='LINE_COMMENT'
+    BLOCK_COMMENT='BLOCK_COMMENT'
+    // reserved words (F3); never after '.' (F4)
+    KW_AND='and'
+    KW_OR='or'
+    KW_XOR='xor'
+    KW_IMPLIES='implies'
+    KW_DIV='div'
+    KW_MOD='mod'
+    KW_IS='is'
+    KW_AS='as'
+    KW_IN='in'
+    KW_CONTAINS='contains'
+    KW_TRUE='true'
+    KW_FALSE='false'
+    // names and variables (F4, F5)
+    IDENTIFIER='IDENTIFIER'
+    DELIMITED_IDENTIFIER='DELIMITED_IDENTIFIER'
+    ENV_VARIABLE='ENV_VARIABLE'
+    SPECIAL_VARIABLE='SPECIAL_VARIABLE'
+    PERCENT='%'
+    // literals (F6)
+    STRING='STRING'
+    INTEGER='INTEGER'
+    DECIMAL='DECIMAL'
+    LONG_NUMBER='LONG_NUMBER'
+    DATE='DATE'
+    DATETIME='DATETIME'
+    TIME='TIME'
+    // punctuation
+    DOT='.'
+    COMMA=','
+    LPAREN='('
+    RPAREN=')'
+    LBRACKET='['
+    RBRACKET=']'
+    LBRACE='{'
+    RBRACE='}'
+    COLON=':'
+    // operators
+    PLUS='+'
+    MINUS='-'
+    STAR='*'
+    SLASH='/'
+    AMP='&'
+    PIPE='|'
+    LT='<'
+    LE='<='
+    GT='>'
+    GE='>='
+    EQ='='
+    EQUIV='~'
+    NE='!='
+    NEQUIV='!~'
+  ]
+}
+
+// Empty input is valid (an annotator reports an empty injected expression). Text after the expression is one error element, made by
+// the generated root (F12).
+fhirpath_file ::= expr?
+
+// ------------------------------------------------------------------------------------------------------------------ expressions
+
+// F9: lowest priority first (docs/fhirpath-language.md section 2.1); the primaries last
+expr ::= implies_expr
+  | or_expr
+  | and_expr
+  | membership_expr
+  | equality_expr
+  | inequality_expr
+  | union_expr
+  | type_expr
+  | additive_expr
+  | multiplicative_expr
+  | polarity_expr
+  | index_expr
+  | qualified_invocation_expr
+  | primary_group
+
+implies_expr ::= expr KW_IMPLIES expr
+or_expr ::= expr (KW_OR | KW_XOR) expr
+and_expr ::= expr KW_AND expr
+membership_expr ::= expr (KW_IN | KW_CONTAINS) expr
+equality_expr ::= expr (EQ | EQUIV | NE | NEQUIV) expr
+inequality_expr ::= expr (LT | LE | GT | GE) expr
+union_expr ::= expr PIPE expr
+// postfix: the right side is a type name, after which the loop goes on (`a as T + 1` is `(+ (as a T) 1)`). The postfix tails are
+// private rules that pin on their first token, so that `a is`, `a.` and `x[` keep their node (F12)
+type_expr ::= expr type_tail
+private type_tail ::= (KW_IS | KW_AS) (type_specifier | swallowed) { pin=1 }
+additive_expr ::= expr (PLUS | MINUS | AMP) expr
+multiplicative_expr ::= expr (STAR | SLASH | KW_DIV | KW_MOD) expr
+// prefix: the operand is parsed at this level, so `-5.abs()` is `(neg (. 5 (call abs)))` and `-a * b` is `(* (neg a) b)`
+polarity_expr ::= (PLUS | MINUS) expr
+index_expr ::= expr index_tail
+private index_tail ::= LBRACKET expr index_junk? <<closer RBRACKET>> { pin=1 }
+
+// ------------------------------------------------------------------------------------------------------------------ invocations
+
+// F10: members, function calls and special variables are one node type. The fake rule gives the PSI interface its accessors: the
+// qualifier (getExpr), the name and the argument list.
+fake invocation_expr ::= (expr DOT)? invocation_name argument_list?
+qualified_invocation_expr ::= expr invocation_tail { extends=invocation_expr elementType=invocation_expr }
+private invocation_tail ::= DOT (invocation_name | swallowed) argument_list? { pin=1 }
+simple_invocation_expr ::= invocation_name argument_list? { extends=invocation_expr elementType=invocation_expr }
+// any `$` name: an annotator reports names other than `this`, `index` and `total`, and arguments after one (F5)
+private invocation_name ::= identifier | SPECIAL_VARIABLE
+
+argument_list ::= LPAREN arguments? <<closer RPAREN>> { pin=1 }
+private arguments ::= argument argument_tail*
+private argument_tail ::= COMMA argument { pin=1 }
+// F11: a sort direction is accepted after any argument; an annotator reports it outside `sort()`
+private argument ::= expr sort_argument? argument_junk? | argument_junk
+left sort_argument ::= <<sortDirection>>
+
+// ------------------------------------------------------------------------------------------------------------------ primaries
+
+// F11: quantities before numbers, `{}` before instance selectors, selectors (found by lookahead) before invocations
+private primary_group ::= quantity_expr
+  | literal_expr
+  | env_variable_expr
+  | paren_expr
+  | instance_selector_expr
+  | simple_invocation_expr
+
+quantity_expr ::= (INTEGER | DECIMAL) quantity_unit
+private quantity_unit ::= STRING | <<calendarUnit>>
+
+literal_expr ::= STRING | INTEGER | DECIMAL | LONG_NUMBER | DATE | DATETIME | TIME | KW_TRUE | KW_FALSE | LBRACE RBRACE
+
+// F5: `%name` is one token; `%` alone is followed by a name or a string (`% resource`)
+env_variable_expr ::= ENV_VARIABLE | env_variable_percent
+private env_variable_percent ::= PERCENT (identifier | STRING | swallowed) { pin=1 }
+
+paren_expr ::= LPAREN expr paren_junk? <<closer RPAREN>> { pin=1 }
+
+// 3.x: `T { a: 1 }`, `a.T { a: 1 }`, `{ a: 1 }`, `{:}`. `T {}` is a selector with an error inside
+instance_selector_expr ::= &(type_specifier? LBRACE) type_specifier? LBRACE selector_body <<closer RBRACE>> { pin=3 }
+private selector_body ::= COLON | element_selector selector_tail*
+private selector_tail ::= COMMA element_selector { pin=1 }
+element_selector ::= identifier COLON expr selector_junk? { pin=2 }
+
+// ------------------------------------------------------------------------------------------------------------------ names
+
+// A qualified type name, greedy except for a name followed by `(`, which is a function call on the typed expression (as in O1:
+// `a as T.where(x)` is `(. (as a T) (call where x))`)
+type_specifier ::= identifier type_segment*
+private type_segment ::= DOT identifier !LPAREN
+
+// After `.`, every word is already an IDENTIFIER (F4)
+private identifier ::= IDENTIFIER | DELIMITED_IDENTIFIER | <<keywordName>>
+
+// ------------------------------------------------------------------------------------------------------------------ recovery
+
+// F12: text that cannot continue a bracketed construct, up to its `,` or closer (brackets balanced), is one error element. When the
+// text lacks closers and the junk starts with an operator or `.`, the construct ends there instead: its closer is missing. Junk that
+// runs to the end of the text says what is expected, so the closers missing there are not errors of their own (`closer`)
+private argument_junk ::= <<argumentJunk>>
+private paren_junk ::= <<parenJunk>>
+private index_junk ::= <<indexJunk>>
+private selector_junk ::= <<selectorJunk>>
+// F12: an unterminated string, delimited name or comment at the end of the text swallows what follows it: a closer or a name missing
+// at the end is not an error of its own there (the lexical check reports the unterminated token). Not an operand: an alternative
+// outside the expression rules in `primary_group` turns off Grammar-Kit's expression parsing
+private swallowed ::= <<swallowedAtEnd>>

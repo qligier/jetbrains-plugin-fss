@@ -1,0 +1,9 @@
+FHIRPath File(0,4)
+  FhirPathInstanceSelectorExprImpl(INSTANCE_SELECTOR_EXPR)(0,4)
+    FhirPathTypeSpecifierImpl(TYPE_SPECIFIER)(0,1)
+      PsiElement(FhirPathTokenType.IDENTIFIER)('T')(0,1)
+    PsiWhiteSpace(' ')(1,2)
+    PsiElement(FhirPathTokenType.{)('{')(2,3)
+    PsiErrorElement:<element selector> or ':' expected, got '}'(3,3)
+      <empty list>
+    PsiElement(FhirPathTokenType.})('}')(3,4)

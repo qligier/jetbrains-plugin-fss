@@ -1,0 +1,5 @@
+a+b-c*d/e&f|g
+a<b<=c>d>=e=f~g!=h!~i
+f(a, b)[0]{a: 1}
+a ! b <> c ; d
+-5 --a a--b
