@@ -19,7 +19,8 @@ This plugin adds, for FSH files:
 
 - Syntax highlighting;
 - Block and line commenting actions (`Comment with Line Comment` and `Comment with Block Comment`);
-- Go to declaration (Ctrl+click) on the names and ids of FSH entities and aliases, across the project.
+- Go to declaration (Ctrl+click) on the names and ids of FSH entities and aliases, across the project;
+- Auto-completion of the severity of invariants (`#error` or `#warning`), in `Severity:` and in `* severity =` rules.
 
 For the `ig.ini` file:
 
