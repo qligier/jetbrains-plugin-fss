@@ -10,7 +10,7 @@ plugins {
     id("org.jetbrains.kotlin.jvm") version "2.5.0" // Kotlin support
     id("org.jetbrains.intellij.platform") version "2.20.1" // IntelliJ Platform Gradle Plugin
     id("org.jetbrains.changelog") version "2.5.0" // Gradle Changelog Plugin
-    id("org.jetbrains.qodana") version "2026.3.1" // Gradle Qodana Plugin
+    id("org.jetbrains.qodana") version "2026.3.2" // Gradle Qodana Plugin
     id("org.jetbrains.kotlinx.kover") version "0.9.11" // Gradle Kover Plugin
 }
 
