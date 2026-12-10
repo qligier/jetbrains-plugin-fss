@@ -7,7 +7,7 @@ import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import org.jetbrains.intellij.platform.gradle.extensions.intellijPlatform
 
 plugins {
-    id("org.jetbrains.kotlin.jvm") version "2.4.21" // Kotlin support
+    id("org.jetbrains.kotlin.jvm") version "2.5.0" // Kotlin support
     id("org.jetbrains.intellij.platform") version "2.20.1" // IntelliJ Platform Gradle Plugin
     id("org.jetbrains.changelog") version "2.5.0" // Gradle Changelog Plugin
     id("org.jetbrains.qodana") version "2026.3.1" // Gradle Qodana Plugin
